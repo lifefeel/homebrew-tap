@@ -1,0 +1,31 @@
+name: Homebrew Cask CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extrashot:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the release from this revision of the tap
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          ruby -c Casks/extrashot.rb
+          brew tap lifefeel/tap "file://$GITHUB_WORKSPACE"
+          brew install --cask lifefeel/tap/extrashot
+          app=/Applications/ExtraShot.app
+          codesign --verify --deep --strict "$app"
+          version=$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")
+          grep -Fx "  version \"$version\"" Casks/extrashot.rb
+          brew uninstall --cask lifefeel/tap/extrashot
