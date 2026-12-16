@@ -1,6 +1,6 @@
 cask "extrashot" do
-  version "1.11.0"
-  sha256 "9dfe4f35dcf1c8a58f69c2e6c043b5fb223ad0b51b19ab9441066b352bd9e299"
+  version "1.11.1"
+  sha256 "45a0eee2e819f8c8e4d65200176eab42ef86bcceac0c755b544b5d24cc0b8486"
 
   url "https://github.com/lifefeel/extrashot/releases/download/v#{version}/ExtraShot.dmg"
   name "ExtraShot"
